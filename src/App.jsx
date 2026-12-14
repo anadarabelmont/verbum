@@ -150,7 +150,7 @@ function Offer() {
       <div className="mx-auto mt-16 grid max-w-5xl gap-12 md:grid-cols-3">
         {items.map(({ Icon, title, text }) => (
           <article key={title} className="text-white">
-            <Icon size={34} className="text-violet" aria-hidden="true" />
+            <Icon size={34} className="neon-soft text-violet" aria-hidden="true" />
             <h3 className="mt-6 text-base font-semibold leading-snug">{title}</h3>
             <p className="mt-4 text-sm leading-relaxed text-white/70">{text}</p>
           </article>
