@@ -1,6 +1,7 @@
 import { FaBullhorn, FaUserTie, FaListCheck, FaDiscord, FaLinkedinIn, FaInstagram, FaXTwitter, FaFacebookF } from 'react-icons/fa6';
 
 // Links a preencher antes do lançamento.
+const img = (name) => `${import.meta.env.BASE_URL}images/${name}`;
 const DISCORD_URL = '#'; // TODO: colocar o convite do Discord da Verbum
 const SOCIAL_LINKS = [
   { label: 'Facebook', href: '#', Icon: FaFacebookF }, // TODO
@@ -21,13 +22,8 @@ const BUTTON_CAPS = `${BUTTON} uppercase tracking-wider`;
 
 function Logo() {
   return (
-    <a href="#inicio" className="flex items-center gap-2" aria-label="Verbum, página inicial">
-      <span className="relative block h-10 w-12" aria-hidden="true">
-        <span className="absolute left-0 top-3 h-4 w-4 rounded-full bg-violet" />
-        <span className="absolute left-3 top-0 h-6 w-6 rounded-full bg-gold" />
-        <span className="absolute left-5 top-4 h-6 w-6 rounded-full bg-ink" />
-      </span>
-      <span className="font-script text-3xl leading-none text-ink">VERBUM</span>
+    <a href="#inicio" className="block" aria-label="Verbum, página inicial">
+      <img src={img('logo-verbum.svg')} alt="Verbum" className="h-12 w-auto md:h-14" />
     </a>
   );
 }
@@ -47,7 +43,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden rounded-bl-[120px] bg-hero">
+    <section id="inicio" className="relative z-10 overflow-hidden rounded-bl-[120px] bg-hero">
       <Header />
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-20 pt-6 md:grid-cols-2 md:px-12 md:pb-28">
         <div>
@@ -75,11 +71,15 @@ function Hero() {
           </div>
         </div>
 
-        {/* Formas de gota do logo */}
-        <div className="relative mx-auto h-[360px] w-full max-w-md md:h-[460px]" aria-hidden="true">
-          <span className="absolute left-[4%] top-[32%] h-[46%] w-[48%] rounded-[50%_50%_0_50%] bg-violet" />
-          <span className="absolute right-[6%] top-[4%] h-[46%] w-[40%] rounded-[50%_50%_50%_0] bg-gold" />
-          <span className="absolute bottom-[2%] right-[8%] h-[42%] w-[40%] rounded-[50%_50%_50%_0] bg-ink" />
+        <div className="flex items-center justify-center">
+          <img
+            src={img('baloes.webp')}
+            alt=""
+            aria-hidden="true"
+            width="722"
+            height="722"
+            className="w-full max-w-md"
+          />
         </div>
       </div>
     </section>
@@ -88,11 +88,16 @@ function Hero() {
 
 function About() {
   return (
-    <section id="sobre" className="drift-bg text-white">
+    <section id="sobre" className="drift-bg relative -mt-[120px] pt-[calc(6rem+120px)] text-white">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:px-12">
-        <div className="mx-auto flex aspect-square w-full max-w-sm items-center justify-center rounded-full border-b-4 border-gold bg-white/5 text-sm text-white/60">
-          Foto (a enviar)
-        </div>
+        <img
+          src={img('foto-about.webp')}
+          alt="Palestrante falando em um púlpito"
+          width="720"
+          height="710"
+          loading="lazy"
+          className="mx-auto w-full max-w-md"
+        />
         <div>
           <h2 className="text-3xl font-semibold leading-snug md:text-4xl">
             Nós sabemos o quanto significa ser{' '}
@@ -108,16 +113,26 @@ function About() {
 function Satisfaction() {
   return (
     <section className="grid grid-cols-1 md:grid-cols-3">
-      <div className="flex h-48 items-center justify-center bg-white/10 text-sm text-white/60 md:h-72">
-        Imagem esquerda (a enviar)
-      </div>
+      <img
+        src={img('placa-verbum.png')}
+        alt="Placa com o logo da Verbum"
+        width="650"
+        height="470"
+        loading="lazy"
+        className="h-48 w-full object-cover md:h-72"
+      />
       <div className="flex h-40 flex-col items-center justify-center bg-gold px-8 text-center md:h-72">
         <p className="text-2xl font-medium leading-snug text-dark md:text-3xl">Nível de satisfação</p>
         <p className="text-2xl font-medium leading-snug text-dark md:text-3xl">de 98%</p>
       </div>
-      <div className="flex h-48 items-center justify-center bg-white/10 text-sm text-white/60 md:h-72">
-        Imagem direita (a enviar)
-      </div>
+      <img
+        src={img('professor.png')}
+        alt="Professor dando aula para uma turma"
+        width="650"
+        height="470"
+        loading="lazy"
+        className="h-48 w-full object-cover md:h-72"
+      />
     </section>
   );
 }
@@ -150,7 +165,7 @@ function Community() {
     <section className="drift-bg px-6 py-24 text-center text-white md:px-12">
       <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2 md:text-left">
         <div>
-          <FaDiscord size={56} className="mx-auto text-white md:mx-0" aria-hidden="true" />
+          <FaDiscord size={56} className="neon-icon mx-auto md:mx-0" aria-hidden="true" />
           <h2 className="mt-6 text-2xl font-semibold leading-snug md:text-3xl">
             Junte-se à comunidade da <span className="text-gold">Verbum</span> no Discord!
           </h2>
