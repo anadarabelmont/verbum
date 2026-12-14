@@ -112,3 +112,25 @@
     transition: none;
   }
 }
+
+/* Balões flutuando suavemente: sobe e desce, sem girar. */
+.balloons-float {
+  animation: balloons-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes balloons-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balloons-float {
+    animation: none;
+  }
+}

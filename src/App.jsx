@@ -78,7 +78,7 @@ function Hero() {
             aria-hidden="true"
             width="722"
             height="722"
-            className="w-full max-w-md"
+            className="balloons-float w-full max-w-md"
           />
         </div>
       </div>
