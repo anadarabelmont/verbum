@@ -67,9 +67,9 @@ function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="grad-btn flex h-9 w-9 items-center justify-center rounded-lg text-white"
+                className="flex h-9 w-9 items-center justify-center text-violet transition-opacity hover:opacity-60"
               >
-                <Icon size={15} />
+                <Icon size={18} />
               </a>
             ))}
           </div>
